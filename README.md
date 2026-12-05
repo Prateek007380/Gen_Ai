@@ -1,24 +1,57 @@
-# AI Tutor Project
+# Generative AI Project
 
-This project provides two FastAPI services for an AI-powered tutor:
+This repository contains independent modules for an AI tutor, language-model
+training, BERT, and tokenization experiments.
 
-- **Module JWT** - user registration, login, and JWT authentication backed by MongoDB.
-- **Module 1** - authenticated AI-tutor features using Google Gemini for text, image, audio, video, and PDF analysis.
+## Modules
+
+| Module | Contents |
+|---|---|
+| `Module JWT` | FastAPI registration, sign-in, and JWT authentication backed by MongoDB. |
+| `Module 1` | Authenticated AI-tutor endpoints using Google Gemini for text, image, audio, video, and PDF analysis. |
+| `Module 2` | Scripts for training and testing decoder, encoder, and encoder-decoder language models. |
+| `Module BERT_Project` | BERT training and fine-tuning scripts, plus an API for masked-token predictions. |
+| `Module Tokenization` | BPE, WordPiece, SentencePiece, token selection, and a FAISS retrieval example. |
+
+`Module JWT` and `Module 1` are the two services described in the setup and API
+sections below. The other modules are separate experiments and may have their
+own dependencies and run instructions.
 
 ## Project Structure
 
 ```text
 S54 Project/
+├── Module 1/
+│   ├── main.py
+│   ├── schema.py
+│   └── requirements.txt
+├── Module 2/
+│   ├── train_llm_decoder.py
+│   ├── train_llm_encoder.py
+│   ├── train_llm_encoder_decoder.py
+│   └── test_*.py
+├── Module BERT_Project/
+│   ├── api.py
+│   ├── finetune_bert.py
+│   └── train_bert.py
 ├── Module JWT/
 │   ├── main.py
-│   ├── requirements.txt
-│   └── .env.example
-└── Module 1/
-    ├── main.py
-    ├── schema.py
-    ├── requirements.txt
-    └── .env.example
+│   └── requirements.txt
+└── Module Tokenization/
+    ├── BPE.py
+    ├── RagFaiss.py
+    ├── SentencePiece.py
+    ├── TokenSelection.py
+    └── WordPiece.py
 ```
+
+Training runs can create large model weights and checkpoint files. Avoid
+committing virtual environments, generated checkpoints, and large model files
+as ordinary Git files. GitHub blocks regular Git files larger than 100 MB.
+If model files need to be shared, use Git LFS or a model-hosting service and
+check the applicable storage and file-size limits. Review `git status` and
+`git diff --cached --name-only` before committing to ensure only intended files
+are staged.
 
 ## Requirements
 
